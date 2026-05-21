@@ -69,6 +69,7 @@ export function FloatingNavbar() {
                   href={RESUME_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-attr="cta-nav-resume"
                   className="px-4 py-1.5 rounded-full text-xs font-medium bg-[var(--berkeley)] text-background hover:opacity-90 transition whitespace-nowrap"
                 >
                   Resume ↗
@@ -146,6 +147,7 @@ export function FloatingNavbar() {
                     href={RESUME_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-attr="cta-nav-resume-mobile"
                     onClick={() => setMenuOpen(false)}
                     className="mx-2 mb-1 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--berkeley)] text-background hover:opacity-90 transition text-center"
                   >

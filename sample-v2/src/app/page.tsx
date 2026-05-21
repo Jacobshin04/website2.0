@@ -580,6 +580,7 @@ export default function Home() {
                         href={pub.doiUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-attr="cta-publication"
                         className="inline-flex items-center gap-2 rounded-full bg-[var(--berkeley)] px-7 py-3.5 text-base font-semibold text-white shadow-md hover:shadow-lg hover:opacity-95 transition"
                       >
                         Read the paper ↗
@@ -777,6 +778,7 @@ export default function Home() {
                 href="https://drive.google.com/file/d/1MyUdnatyiOYBTTFDm7W_xeC9W8K1q2qk/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-attr="cta-resume"
               >
                 <ShimmerButton
                   className="shadow-xl"
@@ -853,6 +855,7 @@ export default function Home() {
                     href="https://www.linkedin.com/in/jacob-shin-cs"
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-attr="cta-linkedin"
                     className="inline-flex items-center rounded-full border border-border bg-muted px-5 py-2 text-base font-medium hover:bg-[var(--berkeley)] hover:text-background hover:border-[var(--berkeley)] transition"
                   >
                     LinkedIn
@@ -866,6 +869,7 @@ export default function Home() {
                     href="https://github.com/Jacobshin04"
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-attr="cta-github"
                     className="inline-flex items-center rounded-full border border-border bg-muted px-5 py-2 text-base font-medium hover:bg-[var(--berkeley)] hover:text-background hover:border-[var(--berkeley)] transition"
                   >
                     GitHub
