@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       {
         url: OG_IMAGE,
         width: 2000,
-        height: 1029,
+        height: 1065,
         alt: "Jacob Shin — Software Engineer",
       },
     ],
