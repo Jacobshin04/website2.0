@@ -671,43 +671,34 @@
       </div>
     </section>
 
-    <!-- Eight Section: Contact -->
+    <!-- Eight Section: Contact / Say Hi -->
     <section id="contact" class="section scrollspy full-height subsetion contact service">
-      <h3 class="page-title fade-up">Contact</h3>
+      <h3 class="page-title fade-up">Say Hi</h3>
       <div class="container">
-        <div class="row mt-2">
-          <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
-            <div class="info-box fade-up stagger-1">
-              <i class="bx bx-share-alt"></i>
-              <h3>Social Profiles</h3>
-              <div class="social-links" style="margin-top: 25px;">
-                <a href="https://www.linkedin.com/in/jacob-shin-cs" target="_blank" class="linkedin"><i
-                    class="bx bxl-linkedin"></i></a>
-                <a href="https://github.com/Jacobshin04" target="_blank" class="github"><i
-                    class="bx bxl-github"></i></a>
-                <a href="mailto:k.jacobshin@gmail.com" target="_blank" class="google"><i class="bx bxl-google"></i></a>
-
+        <div class="row mt-2 align-items-stretch sayhi-row">
+          <div class="col-md-6 mt-4 mt-md-0 d-flex sayhi-photo-col fade-up stagger-1">
+            <img src="assets/img/sayhi/calhacks.jpg" alt="Jacob at CalHacks 12.0" class="sayhi-photo" />
+          </div>
+          <div class="col-md-6 mt-4 mt-md-0 d-flex sayhi-form-col fade-up stagger-2">
+            <form name="sayhi" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="sayhi-form">
+              <input type="hidden" name="form-name" value="sayhi" />
+              <p class="sayhi-honeypot"><label>Leave this field empty: <input name="bot-field" /></label></p>
+              <div class="sayhi-field">
+                <label for="sayhi-name">Name</label>
+                <input id="sayhi-name" type="text" name="name" required />
               </div>
-            </div>
-          </div>
-
-          <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
-            <div class="info-box fade-up stagger-2">
-              <i class="bx bx-envelope"></i>
-              <h3>Email</h3>
-              <p>jacob_shin@berkeley.edu</p>
-              <p>k.jacobshin@gmail.com</p>
-            </div>
-          </div>
-          <div class="col-md-6 mt-4 mt-md-10 d-flex align-items-stretch">
-            <div class="info-box fade-up stagger-3">
-              <i class="bx bx-phone-call"></i>
-              <h3>Contact</h3>
-              <p>+1 562-966-1916</p>
-            </div>
+              <div class="sayhi-field">
+                <label for="sayhi-email">Email</label>
+                <input id="sayhi-email" type="email" name="email" required />
+              </div>
+              <div class="sayhi-field sayhi-field-grow">
+                <label for="sayhi-message">Message</label>
+                <textarea id="sayhi-message" name="message" required></textarea>
+              </div>
+              <button type="submit" class="sayhi-submit">Send</button>
+            </form>
           </div>
         </div>
-        <!-- <div id="sfczmlqxr5caww28rswrt8849ghbekgnh3j" ></div><script type="text/javascript" src="https://counter1.stat.ovh/private/counter.js?c=zmlqxr5caww28rswrt8849ghbekgnh3j&down=async" async></script><noscript><a href="https://www.freecounterstat.com" title="free web counter"><img src="https://counter1.stat.ovh/private/freecounterstat.php?c=zmlqxr5caww28rswrt8849ghbekgnh3j" border="0" title="free web counter" alt="free web counter" style="visibility: none;"></a></noscript> -->
       </div>
     </section>
   </main>
