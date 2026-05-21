@@ -1822,4 +1822,109 @@ ul li,
     top: 30px;
     padding-bottom: 30px;
   }
+
+/* ===== Say Hi (Contact) section ===== */
+.sayhi-row {
+  margin-top: 20px;
+}
+
+.sayhi-photo-col,
+.sayhi-form-col {
+  display: flex;
+}
+
+.sayhi-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.sayhi-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.sayhi-honeypot {
+  display: none;
+}
+
+.sayhi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sayhi-field label {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.sayhi-field input,
+.sayhi-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sayhi-field input:focus,
+.sayhi-field textarea:focus {
+  outline: none;
+  border-color: #FDB515;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sayhi-field-grow {
+  flex: 1;
+}
+
+.sayhi-field-grow textarea {
+  flex: 1;
+  min-height: 140px;
+  resize: vertical;
+}
+
+.sayhi-submit {
+  align-self: flex-end;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #FDB515;
+  color: #0a0a2e;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sayhi-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(253, 181, 21, 0.35);
+}
+
+@media (max-width: 768px) {
+  .sayhi-photo {
+    min-height: 260px;
+  }
+  .sayhi-submit {
+    align-self: stretch;
+  }
+}
 }
