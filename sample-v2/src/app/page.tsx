@@ -366,6 +366,7 @@ export default function Home() {
             link: p.link,
             external: p.external,
             thumbnail: p.thumbnail,
+            stack: p.stack,
           }))}
         />
       </FadeInSection>
@@ -766,22 +767,27 @@ export default function Home() {
             One-page PDF with experience, skills, and project highlights.
           </p>
           <div className="mt-6">
-            <a
-              href="https://drive.google.com/file/d/1MyUdnatyiOYBTTFDm7W_xeC9W8K1q2qk/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ShimmerButton
-                className="shadow-xl"
-                shimmerColor="#FDB515"
-                background="rgba(0, 50, 98, 1)"
-                borderRadius="100px"
+            <span className="relative group/tip inline-block">
+              <a
+                href="https://drive.google.com/file/d/1MyUdnatyiOYBTTFDm7W_xeC9W8K1q2qk/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
-                  Download resume PDF
-                </span>
-              </ShimmerButton>
-            </a>
+                <ShimmerButton
+                  className="shadow-xl"
+                  shimmerColor="#FDB515"
+                  background="rgba(0, 50, 98, 1)"
+                  borderRadius="100px"
+                >
+                  <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white">
+                    Open resume on Drive ↗
+                  </span>
+                </ShimmerButton>
+              </a>
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground text-background px-2.5 py-1 text-xs font-mono opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 shadow-md">
+                drive.google.com/jacob-resume
+              </span>
+            </span>
           </div>
         </div>
       </FadeInSection>
@@ -837,22 +843,32 @@ export default function Home() {
                 </div>
               </div>
               <div className="pt-2 flex gap-3">
-                <a
-                  href="https://www.linkedin.com/in/jacob-shin-cs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-border bg-muted px-5 py-2 text-base font-medium hover:bg-foreground hover:text-background transition"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://github.com/Jacobshin04"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-border bg-muted px-5 py-2 text-base font-medium hover:bg-foreground hover:text-background transition"
-                >
-                  GitHub
-                </a>
+                <span className="relative group/tip">
+                  <a
+                    href="https://www.linkedin.com/in/jacob-shin-cs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-full border border-border bg-muted px-5 py-2 text-base font-medium hover:bg-[var(--berkeley)] hover:text-background hover:border-[var(--berkeley)] transition"
+                  >
+                    LinkedIn
+                  </a>
+                  <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground text-background px-2.5 py-1 text-xs font-mono opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 shadow-md">
+                    linkedin.com/in/jacob-shin-cs
+                  </span>
+                </span>
+                <span className="relative group/tip">
+                  <a
+                    href="https://github.com/Jacobshin04"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-full border border-border bg-muted px-5 py-2 text-base font-medium hover:bg-[var(--berkeley)] hover:text-background hover:border-[var(--berkeley)] transition"
+                  >
+                    GitHub
+                  </a>
+                  <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground text-background px-2.5 py-1 text-xs font-mono opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 shadow-md">
+                    github.com/Jacobshin04
+                  </span>
+                </span>
               </div>
             </div>
           </div>

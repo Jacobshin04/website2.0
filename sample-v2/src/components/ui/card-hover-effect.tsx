@@ -1,8 +1,8 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "motion/react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import Link from "next/link";
-import React, { useState } from "react";
+import React from "react";
 
 export type HoverCardItem = {
   title: string;
@@ -10,6 +10,7 @@ export type HoverCardItem = {
   link: string;
   external?: boolean;
   thumbnail?: string;
+  stack?: string[];
 };
 
 export const HoverEffect = ({
@@ -19,8 +20,6 @@ export const HoverEffect = ({
   items: HoverCardItem[];
   className?: string;
 }) => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
   return (
     <div
       className={cn(
@@ -35,26 +34,7 @@ export const HoverEffect = ({
           rel={item.external ? "noopener noreferrer" : undefined}
           key={item.link + idx}
           className="relative group block p-2 h-full w-full"
-          onMouseEnter={() => setHoveredIndex(idx)}
-          onMouseLeave={() => setHoveredIndex(null)}
         >
-          <AnimatePresence>
-            {hoveredIndex === idx && (
-              <motion.span
-                className="absolute inset-0 h-full w-full bg-muted block rounded-3xl"
-                layoutId="hoverBackground"
-                initial={{ opacity: 0 }}
-                animate={{
-                  opacity: 1,
-                  transition: { duration: 0.15 },
-                }}
-                exit={{
-                  opacity: 0,
-                  transition: { duration: 0.15, delay: 0.2 },
-                }}
-              />
-            )}
-          </AnimatePresence>
           <Card>
             {item.thumbnail && (
               <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 border border-border">
@@ -68,6 +48,18 @@ export const HoverEffect = ({
             )}
             <CardTitle>{item.title}</CardTitle>
             {item.description && <CardDescription>{item.description}</CardDescription>}
+            {item.stack && item.stack.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-[opacity,transform] duration-300 ease-out">
+                {item.stack.map((s) => (
+                  <span
+                    key={s}
+                    className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            )}
           </Card>
         </Link>
       ))}
@@ -82,13 +74,49 @@ export const Card = ({
   className?: string;
   children: React.ReactNode;
 }) => {
+  const mouseX = useMotionValue(-200);
+  const mouseY = useMotionValue(-200);
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { left, top } = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - left);
+    mouseY.set(e.clientY - top);
+  };
+  const handleLeave = () => {
+    mouseX.set(-200);
+    mouseY.set(-200);
+  };
+
+  const mask = useMotionTemplate`radial-gradient(260px circle at ${mouseX}px ${mouseY}px, rgba(253,181,21,0.18), transparent 70%)`;
+
   return (
     <div
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
       className={cn(
-        "rounded-2xl h-full w-full p-5 overflow-hidden bg-card border border-border group-hover:border-[var(--gold)] relative z-20 transition-colors",
+        "rounded-2xl h-full w-full p-5 overflow-hidden bg-card border border-border relative z-20 transition-colors duration-300",
         className
       )}
     >
+      {/* Gradient ring (navy → brighter blue), masked so only the 1.5px border shows */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          padding: "1.5px",
+          background: "linear-gradient(135deg, #003262, #60A5FA)",
+          WebkitMask:
+            "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          WebkitMaskComposite: "xor",
+          mask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          maskComposite: "exclude",
+        }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: mask }}
+      />
       <div className="relative z-50">
         <div className="p-1">{children}</div>
       </div>
