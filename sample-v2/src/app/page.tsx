@@ -575,14 +575,19 @@ export default function Home() {
                     </div>
                   )}
                   <div className="mt-8">
-                    <a
-                      href={pub.doiUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--berkeley)] px-7 py-3.5 text-base font-semibold text-white shadow-md hover:shadow-lg hover:opacity-95 transition"
-                    >
-                      Read the paper ↗
-                    </a>
+                    <span className="relative group/tip inline-block">
+                      <a
+                        href={pub.doiUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[var(--berkeley)] px-7 py-3.5 text-base font-semibold text-white shadow-md hover:shadow-lg hover:opacity-95 transition"
+                      >
+                        Read the paper ↗
+                      </a>
+                      <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground text-background px-2.5 py-1 text-xs font-mono opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 shadow-md">
+                        doi.org/{pub.doi}
+                      </span>
+                    </span>
                   </div>
                 </div>
               </div>

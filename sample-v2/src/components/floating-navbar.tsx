@@ -64,14 +64,19 @@ export function FloatingNavbar() {
                 </Link>
               ))}
               <span className="h-4 w-px bg-border mx-1" />
-              <Link
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-1.5 rounded-full text-xs font-medium bg-[var(--berkeley)] text-background hover:opacity-90 transition whitespace-nowrap"
-              >
-                Resume ↗
-              </Link>
+              <span className="relative group/tip">
+                <Link
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-1.5 rounded-full text-xs font-medium bg-[var(--berkeley)] text-background hover:opacity-90 transition whitespace-nowrap"
+                >
+                  Resume ↗
+                </Link>
+                <span className="pointer-events-none absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground text-background px-2.5 py-1 text-xs font-mono opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 shadow-md">
+                  drive.google.com/jacob-resume
+                </span>
+              </span>
             </div>
 
             {/* Mobile: hamburger toggle */}
